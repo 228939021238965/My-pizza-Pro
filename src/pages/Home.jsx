@@ -14,7 +14,7 @@ export const Home = () => {
     setIsLoading(true);
 
     fetch(
-      `https://6a855d679c451dc67a63864d.mockapi.io/items?catogory` + categoryId1
+      `https://6a855d679c451dc67a63864d.mockapi.io/items?catogory` + categoryId,
     )
       .then((res) => res.json())
       .then((data) => {
