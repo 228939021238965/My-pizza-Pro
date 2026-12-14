@@ -3,79 +3,38 @@ import Categories from "../components/Categories";
 import Sort from "../components/Sort";
 import Skeleton from "../components/PizzaBlock/Sceleton";
 import PizzaBlock from "../components/PizzaBlock";
-import pizza1 from "../assets/photo/image 2.png";
-import pizza2 from "../assets/photo/image 5(2).png";
-import pizza3 from "../assets/photo/image 6 (1).png";
-import pizza4 from "../assets/photo/image 7 (1).png";
-import pizza5 from "../assets/photo/image 2 (1).png";
-import pizza6 from "../assets/photo/image 7.png";
 
 export const Home = () => {
-  const [isLoading, setIsLoading] = useState(true);
   const [items, setItems] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [categoryId, setCategoryId] = useState(0);
+  const [sortType, setSortType] = useState(0);
 
   useEffect(() => {
-    const pizzas = [
-      {
-        id: 1,
-        title: "Маргарита",
-        price: 450,
-        imageUrl: pizza1,
-        sizes: [26, 30, 40],
-        types: [0, 1],
-      },
-      {
-        id: 2,
-        title: "Пепперони",
-        price: 550,
-        imageUrl: pizza2,
-        sizes: [26, 30, 40],
-        types: [0, 1],
-      },
-      {
-        id: 3,
-        title: "Гавайская",
-        price: 500,
-        imageUrl: pizza3,
-        sizes: [26, 30, 40],
-        types: [0, 1],
-      },
-      {
-        id: 4,
-        title: "Мясная",
-        price: 600,
-        imageUrl: pizza4,
-        sizes: [26, 30, 40],
-        types: [0, 1],
-      },
-      {
-        id: 5,
-        title: "Сырная",
-        price: 480,
-        imageUrl: pizza5,
-        sizes: [26, 30, 40],
-        types: [0, 1],
-      },
-      {
-        id: 6,
-        title: "Вегетарианская",
-        price: 520,
-        imageUrl: pizza6,
-        sizes: [26, 30, 40],
-        types: [0, 1],
-      },
-    ];
+    setIsLoading(true);
 
-    setTimeout(() => {
-      setItems(pizzas);
-      setIsLoading(false);
-    }, 1000);
-  }, []);
+    fetch(
+      `https://6a855d679c451dc67a63864d.mockapi.io/items?catogory` + categoryId1
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        setItems(data);
+      })
+      .catch((error) => {
+        console.error(error);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }, [categoryId]);
 
   return (
-    <>
+    <div className="container">
       <div className="content__top">
-        <Categories />
+        <Categories
+          value={categoryId}
+          onClickCategory={(i) => setCategoryId(i)}
+        />
         <Sort />
       </div>
       <h2 className="content__title">Все пиццы</h2>
@@ -84,6 +43,6 @@ export const Home = () => {
           ? [...new Array(6)].map((_, index) => <Skeleton key={index} />)
           : items.map((obj) => <PizzaBlock key={obj.id} {...obj} />)}
       </div>
-    </>
+    </div>
   );
 };

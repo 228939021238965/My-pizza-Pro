@@ -2,8 +2,8 @@ import React from "react";
 
 const Sort = () => {
   const [open, setOpen] = React.useState(false);
-  const list = ["популярности", "цене", "алфавиту"];
   const [selected, setSelected] = React.useState(0);
+  const list = ["популярности", "цене", "алфавиту"];
   const onClickListItem = (i) => {
     setSelected(i);
     setOpen(false);
